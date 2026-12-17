@@ -24,8 +24,11 @@ export function LocationCard({ location, meta, rank, rankOf, rankScope, onClose 
   const showLicensee = p.o && p.o.toUpperCase() !== p.n.toUpperCase();
   const [shared, setShared] = useState(false);
   const place = `${p.n}, ${p.a}`;
-  const googleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
-  const appleMaps = `https://maps.apple.com/?q=${encodeURIComponent(p.n)}&address=${encodeURIComponent(p.a)}`;
+  // Directions URLs, not search: each opens the phone's maps app routing from
+  // the rep's position to this location. Neither app's URL scheme can add a
+  // stop to a route already running; opening one replaces that route.
+  const googleMaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}&travelmode=driving&dir_action=navigate`;
+  const appleMaps = `https://maps.apple.com/?daddr=${encodeURIComponent(p.a)}&dirflg=d`;
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}#l=${p.id}`;
     try {

@@ -134,13 +134,13 @@ export function LocationCard({ location, meta, rank, rankOf, rankScope, onClose 
         <p className="small muted note">Pin placed at the ZIP code center; the street address did not geocode.</p>
       )}
       <div className="card-links">
-        <a className="label-sm" href={googleMaps} target="_blank" rel="noreferrer">
+        <a className="card-button label-sm" href={googleMaps} target="_blank" rel="noreferrer">
           Google Maps
         </a>
-        <a className="label-sm" href={appleMaps} target="_blank" rel="noreferrer">
+        <a className="card-button label-sm" href={appleMaps} target="_blank" rel="noreferrer">
           Apple Maps
         </a>
-        <button className="text-button label-sm" onClick={share}>
+        <button className="card-button card-button-secondary label-sm" onClick={share}>
           {shared ? "Link copied" : "Share"}
         </button>
       </div>

@@ -825,22 +825,41 @@ strong {
 .card-links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--space-5);
-  align-items: center;
-  margin-top: var(--space-2);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
   border-top: 1px solid var(--border);
-  padding-top: var(--space-1);
+  padding-top: var(--space-3);
 }
-.card-links a {
-  color: var(--bronze);
-  text-decoration: none;
+/* Real buttons, not text links: these are the card's actions and must not
+   read as more body copy. Map apps are primary; Share is secondary. */
+.card-button {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: max-content;
   min-height: 44px;
+  padding: 0 var(--space-3);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.card-links a:hover,
-.card-links .text-button:hover {
-  text-decoration: underline;
+.card-button-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.card-button:hover {
+  filter: brightness(1.1);
+}
+.card-button-secondary:hover {
+  filter: none;
+  background: var(--control);
 }
 
 .header-about {

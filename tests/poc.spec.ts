@@ -364,11 +364,13 @@ test.describe("4. Location card", () => {
     const rank = pool.findIndex((x) => x.properties.id === p.id) + 1;
     await expect(card.locator(".rank")).toHaveText(`#${rank} of ${pool.length} within 10 mi`);
     const google = await card.locator("a", { hasText: "Google Maps" }).getAttribute("href");
-    expect(google).toContain("https://www.google.com/maps/search/");
+    expect(google).toContain("https://www.google.com/maps/dir/?api=1&destination=");
     expect(google).toContain(encodeURIComponent(p.a));
+    expect(google).toContain("travelmode=driving");
+    expect(google).toContain("dir_action=navigate");
     const apple = await card.locator("a", { hasText: "Apple Maps" }).getAttribute("href");
-    expect(apple).toContain("https://maps.apple.com/");
-    expect(apple).toContain(encodeURIComponent(p.a));
+    expect(apple).toContain(`https://maps.apple.com/?daddr=${encodeURIComponent(p.a)}`);
+    expect(apple).toContain("dirflg=d");
     expect(await page.evaluate(() => location.hash)).toBe(`#l=${p.id}`);
 
     await page.keyboard.press("Escape");

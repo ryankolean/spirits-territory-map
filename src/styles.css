@@ -824,7 +824,8 @@ strong {
 }
 .card-links {
   display: flex;
-  gap: var(--space-5);
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
   align-items: center;
   margin-top: var(--space-2);
   border-top: 1px solid var(--border);

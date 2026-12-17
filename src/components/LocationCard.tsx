@@ -23,7 +23,9 @@ export function LocationCard({ location, meta, rank, rankOf, rankScope, onClose 
   const priorYear = meta.years[meta.years.length - 2];
   const showLicensee = p.o && p.o.toUpperCase() !== p.n.toUpperCase();
   const [shared, setShared] = useState(false);
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.a)}`;
+  const place = `${p.n}, ${p.a}`;
+  const googleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+  const appleMaps = `https://maps.apple.com/?q=${encodeURIComponent(p.n)}&address=${encodeURIComponent(p.a)}`;
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}#l=${p.id}`;
     try {
@@ -129,8 +131,11 @@ export function LocationCard({ location, meta, rank, rankOf, rankScope, onClose 
         <p className="small muted note">Pin placed at the ZIP code center; the street address did not geocode.</p>
       )}
       <div className="card-links">
-        <a className="label-sm" href={directions} target="_blank" rel="noreferrer">
-          Directions
+        <a className="label-sm" href={googleMaps} target="_blank" rel="noreferrer">
+          Google Maps
+        </a>
+        <a className="label-sm" href={appleMaps} target="_blank" rel="noreferrer">
+          Apple Maps
         </a>
         <button className="text-button label-sm" onClick={share}>
           {shared ? "Link copied" : "Share"}
